@@ -1,0 +1,22 @@
+{
+  "audited_on": "2026-12-07",
+  "note": "Each component is installed from its author's repository at an exact commit. The installer refuses to continue if the commit does not match.",
+  "components": [
+    {
+      "id": "agy-powertools",
+      "repo": "https://github.com/WhiteBr1ck/agy-powertools.git",
+      "tag": "v2.19.20",
+      "commit": "96f7b06d044a7ce050f7ee01e04a227f268e18bf",
+      "license": "MIT",
+      "audit_scope": "v2.19.19 reviewed file by file; v2.19.19..v2.19.20 diff keyword-scanned (no new network hosts; new spawn calls only in the update worker supervisor)"
+    },
+    {
+      "id": "agy-fast",
+      "repo": "https://github.com/INK-Q/agy-fast.git",
+      "tag": "v0.3.4",
+      "commit": "55160df9fc9ca47030f38f67d9c948fd1480025d",
+      "license": "MIT",
+      "audit_scope": "installer, hooks, MCP config, rules and prebuilt dist bundles keyword-scanned; no binaries, no CDP or app.asar references"
+    }
+  ]
+}
