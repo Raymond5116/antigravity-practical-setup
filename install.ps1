@@ -6,7 +6,7 @@
     powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 [-ApplyPreset] [-VerifyOnly]
                                                                        [-SkipPowertools] [-SkipFast]
   -VerifyOnly  clone each pinned tag and check its commit hash, install nothing
-  -ApplyPreset apply presets\powertools.json to Agy Powertools after installing (backs up first)
+  -ApplyPreset apply powertools.preset.json to Agy Powertools after installing (backs up first)
 #>
 param(
   [switch]$ApplyPreset,
@@ -60,7 +60,7 @@ try {
     }
   }
   if ($ApplyPreset -and -not $VerifyOnly -and -not $SkipPowertools) {
-    & node (Join-Path $Root 'scripts\apply-preset.mjs') (Join-Path $Root 'presets\powertools.json')
+    & node (Join-Path $Root 'apply-preset.mjs') (Join-Path $Root 'powertools.preset.json')
     if ($LASTEXITCODE -ne 0) { throw 'Applying the preset failed.' }
   }
   if (-not $VerifyOnly) { Write-Host 'Done. Fully restart Antigravity (open it from the Start menu shortcut).' }
